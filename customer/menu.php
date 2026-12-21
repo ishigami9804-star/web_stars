@@ -129,9 +129,22 @@ $food_result = mysqli_query($conn, $food_sql);
                                     <?php echo number_format($food['price']); ?> MMK
                                 </h5>
 
-                                <button class="btn btn-primary" disabled>
-                                    Add to Cart
-                                </button>
+                                <!-- Add to Cart Form -->
+                                <form action="add_to_cart.php" method="POST">
+
+                                    <input type="hidden" name="food_id"
+                                           value="<?php echo $food['food_id']; ?>">
+
+                                    <input type="hidden" name="restaurant_id"
+                                           value="<?php echo $restaurant_id; ?>">
+
+                                    <input type="hidden" name="quantity" value="1">
+
+                                    <button type="submit" class="btn add-cart-btn">
+                                        Add to Cart
+                                    </button>
+
+                                </form>
 
                             </div>
 
